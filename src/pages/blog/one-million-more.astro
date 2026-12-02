@@ -1,0 +1,630 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StarmindGlobe from '../../components/StarmindGlobe';
+
+// Catalog figures: CelesTrak SATCAT and GP element sets, downloaded 1 December 2026.
+// Rebuild the globe data with scripts/orbit-catalog/build_snapshot.py.
+const PLOTTED = 34899;
+
+const events = [
+  { name: 'China destroys Fengyun-1C in an anti-satellite test', date: 'Jan 11, 2007', altitude: '~865 km', catalogued: '3,532', remaining: '2,310' },
+  { name: 'Iridium 33 and Cosmos 2251 collide', date: 'Feb 10, 2009', altitude: '~789 km', catalogued: '2,370', remaining: '719' },
+  { name: 'Russia destroys Cosmos 1408 in an anti-satellite test', date: 'Nov 15, 2021', altitude: '~480 km', catalogued: '1,806', remaining: '3' },
+];
+---
+
+<BaseLayout
+  title="One Million More: SpaceX's Starmind and the Orbit We Leave Behind"
+  description="The FCC authorized SpaceX to launch 1,000,000 data-center satellites. What the order approved, what it deferred, and what a million more objects means for an orbit already full of debris."
+  ogImage="/images/blog/one-million-more.jpg"
+  showDonationCTA={false}
+  className="debris-page"
+>
+  <article>
+    <header class="hero">
+      <div class="globe"><StarmindGlobe client:visible trackedCount={PLOTTED} /></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Orbital sustainability / December 2026</p>
+        <h1>One million more.</h1>
+        <p class="dek">
+          On November 25 the FCC authorized SpaceX to launch a million data-center satellites. The globe shows every object in
+          orbit today, then adds them.
+        </p>
+        <a class="jump" href="#the-order">Read the order</a>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="intro">
+        <p>
+          As of December 1, the public satellite catalog lists 35,285 objects orbiting Earth. That count covers every working
+          satellite, every dead one, every spent rocket stage and every fragment big enough to track. Since Sputnik in 1957,
+          71,478 objects have been catalogued in all.
+        </p>
+        <p class="intro-strong">On November 25, the Federal Communications Commission authorized SpaceX to add 1,000,000 more.</p>
+      </div>
+
+      <section class="lede">
+        <p>
+          SpaceX calls the system Starmind. Each satellite is a solar-powered computer that sends its results home over laser
+          links to Starlink. The FCC's
+          <a href="https://www.fcc.gov/document/fcc-authorizes-1-million-satellites-data-centers-space-0">announcement</a> said it
+          brings the human race closer to “a Kardashev II civilization.” The grant sets six orbital shells between 550 and 1,002
+          kilometers, and a schedule: one satellite in orbit by November 2033, 100,000 by November 2035, 500,000 by November 2038
+          and all of them by November 2040.
+        </p>
+        <p>
+          SpaceX flies 11,181 Starlink satellites today, about two-thirds of the 16,925 working satellites in orbit. Starmind is
+          ninety times larger.
+        </p>
+        <div class="shells table-wrap">
+          <table>
+            <thead><tr><th>Shell</th><th>Altitude</th><th>Inclination</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>550–568 km</td><td>26–32°</td></tr>
+              <tr><td>2</td><td>565–585 km</td><td>97.7°</td></tr>
+              <tr class="above"><td>3</td><td>686–718 km</td><td>30°</td></tr>
+              <tr class="above"><td>4</td><td>707–744 km</td><td>97.2°</td></tr>
+              <tr class="above"><td>5</td><td>946–978 km</td><td>30°</td></tr>
+              <tr class="above"><td>6</td><td>967–1,002 km</td><td>99.4°</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">
+          Starmind's six shells, from FCC grant DA 26-1273. Highlighted rows are above 600 km, where SpaceX's debris plan is not
+          yet approved.
+        </p>
+      </section>
+
+      <section id="the-order">
+        <p class="eyebrow">The order</p>
+        <h2>What the FCC approved</h2>
+        <p>
+          The FCC regulates radio, so on its face the grant covers one thing: backup Ka-band links for when the lasers fail. The rest
+          of the order, <a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">DA 26-1273</a>, deals with the people
+          who objected.
+        </p>
+        <p>
+          Amazon, Viasat and the American Astronomical Society each petitioned the FCC to deny the application. Amazon and Viasat
+          raised collision risk, failed disposals and the danger to people on the ground from falling hardware. The astronomers
+          argued that a million satellites shedding waste heat would brighten the infrared sky. So many members of the public wrote
+          in about debris that the order cites a few examples instead of listing them.
+        </p>
+        <p>
+          The Space Bureau denied all three petitions. On the size of the constellation, it wrote that “the Commission's rules do
+          not place limits on the number of space stations,” and that it would not “invent a de facto rule” in a single licensing
+          case.
+        </p>
+        <p>
+          One request was not granted. FCC rules require a satellite that ends its mission below 2,000 km to reenter the atmosphere
+          within five years. SpaceX asked to skip that rule for satellites above 600 km and send them instead to “Earth disposal
+          orbits or heliocentric orbits.” The Bureau deferred the request because SpaceX had not given it enough information to
+          judge it. Today, SpaceX's debris plan is approved only for satellites below 600 km. Before any Starmind satellite goes
+          higher, SpaceX has to file a full debris plan as a modification to the license.
+        </p>
+        <p class="pull">Four of the six shells are above 600 km. Two are near 1,000 km.</p>
+      </section>
+
+      <section id="altitude">
+        <p class="eyebrow">The catalog</p>
+        <h2>Altitude decides how long wreckage stays</h2>
+        <p>
+          Three debris events from the last twenty years show what height does. The counts below come from the
+          <a href="https://celestrak.org/satcat/search.php">CelesTrak catalog</a> on December 1, 2026.
+        </p>
+        <div class="table-wrap">
+          <table class="events">
+            <thead>
+              <tr><th>Event</th><th>Date</th><th>Altitude</th><th>Fragments catalogued</th><th>Still in orbit</th></tr>
+            </thead>
+            <tbody>
+              {events.map((e) => (
+                <tr>
+                  <td>{e.name}</td>
+                  <td>{e.date}</td>
+                  <td>{e.altitude}</td>
+                  <td class="num">{e.catalogued}</td>
+                  <td class="num strong">{e.remaining}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Russia's test sent the crew of the International Space Station into their return capsules. Five years later, air drag
+          has pulled down every fragment but three. China's test happened fourteen years earlier and 385 km higher, and two-thirds
+          of its fragments are still up.
+        </p>
+        <p>
+          Below about 600 km, the thin upper atmosphere brings a dead satellite down within a few years. At 800 km it takes decades
+          to centuries. Near 1,000 km, it takes centuries or longer. The FCC's 600 km line follows the same physics. Starmind's top
+          two shells sit 80 to 140 km above the Fengyun-1C cloud.
+        </p>
+        <p>
+          That band is already busy. 15,016 catalogued objects cross the 500 to 1,002 km altitudes Starmind would occupy, and 9,556
+          of them are debris.
+        </p>
+      </section>
+
+      <section id="scale">
+        <p class="eyebrow">The scale</p>
+        <h2>Most of it is too small to see</h2>
+        <p>
+          The public catalog only lists what can be tracked and published.
+          <a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA's count</a> is higher: 47,360 regularly tracked objects on
+          November 17, including objects that surveillance networks follow but do not publish. Below the tracking threshold, ESA's
+          models estimate far more.
+        </p>
+        <div class="stats">
+          <div><strong>47,360</strong><span>objects regularly tracked</span></div>
+          <div><strong>1.5 million</strong><span>debris pieces 1 to 10 cm</span></div>
+          <div><strong>230 million</strong><span>debris pieces 1 mm to 1 cm</span></div>
+        </div>
+        <p>
+          Debris in low orbit moves at 7 to 8 km/s, and the average impact happens at about 10 km/s, according to
+          <a href="https://orbitaldebris.jsc.nasa.gov/faq/">NASA</a>. A one-gram fragment at 10 km/s carries 50,000 joules, the
+          energy of a one-tonne car at 36 km/h. Operators dodge the large objects they can track. Millimeter fragments cannot be
+          tracked and can still disable a critical system.
+        </p>
+        <p>
+          Operators pay for tracking and avoidance before anything hits. ESA
+          <a href="https://www.esa.int/articles/space-debris-faq-frequently-asked-questions">notes</a> that an avoidance maneuver
+          can interrupt a mission's observations for hours and burn fuel that would otherwise extend its life. NASA's
+          <a href="https://www.nasa.gov/organizations/otps/nasa-study-provides-new-look-at-orbital-debris-potential-solutions/"
+            >2024 economic study</a
+          > compared mitigation, tracking and remediation over 30 years and found that some remediation approaches compete with other
+          ways of reducing risk. In one
+          <a href="https://www.nasa.gov/wp-content/uploads/2023/05/otps-cost-and-benefit-analysis-of-orbital-debris-remediation-final-tagged.pdf"
+            >2023 NASA scenario</a
+          >, removing 100,000 small fragments cut annual risk to operators from $58 million to $35 million.
+        </p>
+      </section>
+
+      <section id="per-day">
+        <p class="eyebrow">The arithmetic</p>
+        <h2>What a million means per day</h2>
+        <div class="compare">
+          <div><strong>~490</strong><span>Starmind launches per day, 2035 to 2040</span></div>
+          <div><strong>~10</strong><span>objects launched per day worldwide, 2025</span></div>
+          <div><strong>~550</strong><span>Starmind reentries per day at full size</span></div>
+          <div><strong>~3</strong><span>intact objects reentering per day, 2025</span></div>
+        </div>
+        <p>
+          To meet its 2040 deadline, SpaceX has to launch 900,000 satellites between November 2035 and November 2040. That is about
+          490 a day. ESA counted roughly ten objects launched per day, worldwide, in 2025.
+        </p>
+        <p>
+          Satellites wear out. Starlink satellites are designed for about five years. At the same lifetime, a full Starmind
+          constellation would replace 200,000 satellites a year, and 200,000 old ones would come down, about 550 a day. ESA counted
+          a little over three intact objects reentering per day in 2025.
+        </p>
+        <p>
+          Disposal success decides what stays behind. If 99% of a million satellites are disposed of on schedule, 10,000 are not.
+          The whole catalog holds 3,401 inactive satellites today. At 99.9%, the leftover is 1,000. Below 600 km those failures fall
+          on their own within years. At 700 km they stay for decades, and near 1,000 km they stay for centuries, alongside what is
+          left of Fengyun-1C.
+        </p>
+      </section>
+
+      <section id="answer">
+        <p class="eyebrow">SpaceX's answer</p>
+        <h2>The case on the record</h2>
+        <p>
+          SpaceX told the FCC it will test new satellites in low orbits, below other operators, before raising them, and that every
+          Starmind satellite has propulsion for raising, station-keeping, collision avoidance and disposal. The Bureau found those
+          commitments answered the concerns Amazon raised. SpaceX also said each satellite is designed to burn up completely on
+          reentry, and that it will steer reentries over the ocean.
+        </p>
+        <p>
+          On the atmosphere, the Bureau called concerns about satellites burning up “speculative and not supported in the record,”
+          and under a rule the FCC adopted in October, licensed space operations no longer get environmental review. Evidence
+          exists outside the docket. In 2023, NOAA researchers flew a NASA WB-57 to 19 km and
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10614211/">found</a> aluminum and other spacecraft metals in about 10%
+          of stratospheric sulfuric acid particles. They projected that planned satellite growth could put reentry metals in up to
+          half of those particles. What that does to the stratosphere is unknown.
+        </p>
+      </section>
+
+      <section id="next" class="ending">
+        <p class="eyebrow">What comes next</p>
+        <h2>The filing to watch</h2>
+        <p>
+          Before any Starmind satellite climbs above 600 km, SpaceX has to tell the FCC where the satellites it does not bring down
+          will go, and show that the plan meets the rules. That filing will appear in the FCC's public docket, ICFS file
+          SAT-LOA-20260108-00016, next to every petition and letter cited above. The first Starmind satellite is due in orbit by
+          November 25, 2033.
+        </p>
+        <div class="method">
+          <h3>About the globe</h3>
+          <p>
+            The globe plots 34,899 of the 35,285 objects in the CelesTrak catalog on December 1, 2026, colored by type. About
+            19,600 use their published element sets and sit where they really are. The rest use their catalogued altitude and
+            inclination, placed at a random point on that orbit, because CelesTrak does not publish their positions. Starmind's
+            1,000,000 satellites are spread evenly across the six shells in the FCC grant, which does not give per-shell counts.
+            Objects are enlarged and time runs 240 times faster than real time.
+          </p>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  body.debris-page,
+  .debris-page main {
+    background: #090e16;
+    color: #e8edf0;
+  }
+  .starmind-globe,
+  .starmind-canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .starmind-panel {
+    position: absolute;
+    right: 2rem;
+    bottom: 2rem;
+    width: 19.5rem;
+    padding: 1.1rem 1.2rem 1rem;
+    background: rgba(8, 14, 22, 0.82);
+    border: 1px solid #2c3842;
+    backdrop-filter: blur(6px);
+    font: 0.85rem/1.4 system-ui, sans-serif;
+    color: #cbd4d8;
+  }
+  .starmind-stage {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 0 0 0.8rem;
+  }
+  .starmind-year {
+    font: 2rem/1 Georgia, serif;
+    color: #eef2f4;
+    min-width: 4.2rem;
+  }
+  .starmind-caption {
+    font: 0.72rem/1.3 ui-monospace, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ed9877;
+  }
+  .starmind-readout {
+    margin: 0 0 0.9rem;
+  }
+  .starmind-readout div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid #1f2a33;
+  }
+  .starmind-readout dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a7b3bb;
+  }
+  .starmind-readout dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    color: #eef2f4;
+  }
+  .starmind-readout .starmind-total dt {
+    padding-left: 1.1rem;
+  }
+  .starmind-readout .starmind-total dd {
+    font-weight: 600;
+    color: #f0b69d;
+  }
+  .starmind-panel i {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+  }
+  .starmind-buttons {
+    display: grid;
+    grid-template-columns: 1.25fr repeat(4, 1fr);
+    gap: 0.3rem;
+  }
+  .starmind-buttons button {
+    padding: 0.45rem 0;
+    background: transparent;
+    border: 1px solid #3a4853;
+    color: #cbd4d8;
+    font: 0.78rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .starmind-buttons button:hover {
+    border-color: #d89076;
+    color: #f5c4b1;
+  }
+  .starmind-buttons button[aria-pressed='true'] {
+    background: #d89076;
+    border-color: #d89076;
+    color: #0b1118;
+  }
+  .starmind-buttons .starmind-play {
+    border-color: #d89076;
+    color: #f5c4b1;
+  }
+  .starmind-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.74rem;
+    color: #a7b3bb;
+  }
+  .starmind-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  @media (max-width: 760px) {
+    .starmind-globe {
+      position: static;
+    }
+    .starmind-canvas {
+      position: relative;
+      height: 420px;
+    }
+    .starmind-panel {
+      position: static;
+      width: auto;
+      margin: 0 1rem 1.5rem;
+    }
+  }
+</style>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(860px, 92vh);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #060b13;
+  }
+  .globe {
+    position: absolute;
+    inset: 0 0 0 30%;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(78rem, calc(100% - 3rem));
+    margin: auto;
+    pointer-events: none;
+  }
+  .hero-copy > * {
+    max-width: 30rem;
+  }
+  .hero-copy a {
+    pointer-events: auto;
+  }
+  .eyebrow {
+    font: 700 0.75rem/1.4 ui-monospace, monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ed9877;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #eef2f4;
+  }
+  h1 {
+    font-size: clamp(3.6rem, 7vw, 7rem);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    margin: 1.5rem 0;
+  }
+  .dek {
+    font: 1.25rem/1.55 Georgia, serif;
+    color: #c0ccd4;
+  }
+  .jump {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid #d89076;
+    color: #f5c4b1;
+    text-decoration: none;
+  }
+  .article-body {
+    max-width: 73rem;
+    padding: 0 1.5rem;
+    margin: auto;
+  }
+  .intro {
+    max-width: 52rem;
+    padding: 6rem 0 3rem;
+    font: clamp(1.35rem, 2.3vw, 1.9rem) / 1.5 Georgia, serif;
+    color: #e0e7e9;
+  }
+  .intro p {
+    margin: 0 0 1.5rem;
+  }
+  .intro-strong {
+    color: #f4c3ae;
+  }
+  .article-body section {
+    padding: 4.5rem 0;
+    border-top: 1px solid #39434b;
+  }
+  .article-body section.lede {
+    border-top: 0;
+    padding-top: 0;
+  }
+  h2 {
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    margin: 1.1rem 0 2.2rem;
+  }
+  .article-body section > p:not(.eyebrow):not(.caption):not(.pull) {
+    max-width: 53rem;
+    font-size: 1.13rem;
+    line-height: 1.8;
+    color: #cbd4d8;
+    margin: 1.5rem 0;
+  }
+  .article-body a {
+    color: #f4ad90;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .pull {
+    max-width: 53rem;
+    margin: 2.5rem 0 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid #df8d71;
+    font: clamp(1.5rem, 2.6vw, 2.2rem) / 1.3 Georgia, serif;
+    color: #eef2f4;
+  }
+  .stats,
+  .compare {
+    display: grid;
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .compare {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stats div,
+  .compare div {
+    border-top: 1px solid #b96854;
+    padding: 1.2rem 0;
+  }
+  .compare div:nth-child(even) {
+    border-top-color: #4b5a66;
+  }
+  .stats strong,
+  .compare strong {
+    display: block;
+    font: clamp(2rem, 4vw, 3.4rem) Georgia, serif;
+    color: #f0b69d;
+  }
+  .compare div:nth-child(even) strong {
+    color: #b9c6cf;
+  }
+  .stats span,
+  .compare span,
+  .caption {
+    color: #a7b3bb;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .caption {
+    max-width: 53rem;
+    margin: 0.8rem 0 0;
+  }
+  .table-wrap {
+    overflow: auto;
+    margin: 2rem 0 0.5rem;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+  .events {
+    min-width: 680px;
+  }
+  .shells {
+    max-width: 34rem;
+  }
+  th,
+  td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #34414a;
+    vertical-align: top;
+  }
+  th {
+    color: #eaa98f;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  td {
+    color: #cbd4d8;
+  }
+  td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  td.strong {
+    color: #f0b69d;
+    font-weight: 600;
+  }
+  tr.above td {
+    background: rgba(232, 148, 112, 0.08);
+  }
+  .ending {
+    padding-bottom: 7rem !important;
+  }
+  .method {
+    margin-top: 4rem;
+    padding: 1.6rem 1.8rem;
+    background: #101a24;
+    max-width: 53rem;
+  }
+  .method h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.6rem;
+  }
+  .method p {
+    color: #a7b3bb;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .method code {
+    font-size: 0.85rem;
+    color: #cbd4d8;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .hero-copy {
+      order: 1;
+      margin: 3rem auto 1rem;
+    }
+    .globe {
+      order: 2;
+      position: relative;
+      inset: auto;
+    }
+    h1 {
+      font-size: clamp(3.2rem, 13vw, 4.6rem);
+    }
+    .dek {
+      font-size: 1.1rem;
+    }
+    .intro {
+      padding: 4rem 0 2rem;
+    }
+    .stats,
+    .compare {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats div:last-child {
+      grid-column: 1 / -1;
+    }
+    .article-body section {
+      padding: 3.5rem 0;
+    }
+  }
+</style>
