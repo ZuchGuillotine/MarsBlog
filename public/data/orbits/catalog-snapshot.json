@@ -1,0 +1,31 @@
+{
+  "epochUtc": "2026-12-01T00:00:00Z",
+  "count": 34899,
+  "counts": {
+    "active_payload": 16903,
+    "inactive_payload": 3401,
+    "rocket_body": 2240,
+    "debris": 12355
+  },
+  "withPublishedElements": 19596,
+  "skipped": 386,
+  "layout": [
+    "semiMajorAxisKm:u16",
+    "eccentricity:u16",
+    "inclination:u16",
+    "raan:u16",
+    "argPerigee:u16",
+    "meanAnomaly:u16",
+    "type:u8"
+  ],
+  "sources": [
+    {
+      "label": "CelesTrak SATCAT",
+      "url": "https://celestrak.org/pub/satcat.csv"
+    },
+    {
+      "label": "CelesTrak GP element sets",
+      "url": "https://celestrak.org/NORAD/elements/"
+    }
+  ]
+}

@@ -9,6 +9,15 @@ export interface BlogArticleSummary {
 
 export const blogArticles: BlogArticleSummary[] = [
   {
+    title: 'One Million More',
+    description:
+      'The FCC authorized SpaceX to launch 1,000,000 data-center satellites. What the order approved, what it deferred, and what a million more objects means for an orbit already full of debris.',
+    href: '/blog/one-million-more/',
+    image: '/images/blog/one-million-more.jpg',
+    imageAlt: 'Earth wrapped in a dense white shell of one million Starmind satellites, with today’s tracked objects in color',
+    topic: 'Orbital sustainability',
+  },
+  {
     title: 'Tomorrow, You’re Only a Day Away',
     description:
       'Voyager 1 took 49 years to travel one light-day. Here’s what it found, what its map got wrong, and what it would take to beat its time.',
